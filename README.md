@@ -1,9 +1,13 @@
 # circuit-engine
 
+[![CI](https://github.com/benjaminjamesxyz/circuit-engine/actions/workflows/ci.yml/badge.svg)](https://github.com/benjaminjamesxyz/circuit-engine/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/benjaminjamesxyz/circuit-engine)](https://github.com/benjaminjamesxyz/circuit-engine/releases)
+[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 **A circuit diagram, from a text file.**
 
 <p align="center">
-  <img src="bridge_rectifier.svg" alt="A full-wave bridge rectifier drawn from CIR source" width="640">
+  <img src="docs/bridge_rectifier.svg" alt="A full-wave bridge rectifier drawn from CIR source" width="640">
 </p>
 
 `cir` turns a short, human-readable description of a circuit into a
@@ -60,6 +64,10 @@ cir parts                        # the symbol library: types, aliases, pins
 cir parts npn                    # one type in detail
 cir symbol photodiode -o p.svg   # preview a single glyph
 ```
+
+`examples/` holds 24 worked circuits — rectifiers, amplifiers, oscillators,
+filters, transistor stages — each renderable with `cir draw`.
+
 
 The output format follows the file extension: `.svg` writes vector, `.png`
 writes a raster of the same drawing. Without `-o` the drawing goes to stdout
@@ -189,7 +197,9 @@ Both themes restyle the whole figure — background, ink, rail colors, accent,
 net palette, label tones.
 
 <p align="center">
-  <img src="docs/astable-dark.svg" alt="The same astable multivibrator in the dark theme" width="640">
+  <img src="docs/astable.svg" alt="The astable multivibrator in the light theme" width="420">
+  &nbsp;
+  <img src="docs/astable-dark.svg" alt="The same circuit in the dark theme" width="420">
 </p>
 
 ## Adding a symbol
@@ -286,8 +296,10 @@ GitHub release.
 
 ```sh
 # bump the version in Cargo.toml, add a CHANGELOG entry, commit
-git tag v0.1.0 && git push origin v0.1.0
+git tag v0.2.0 && git push origin v0.2.0
 ```
+
+Every release is described in [CHANGELOG.md](CHANGELOG.md).
 
 The same workflow publishes to crates.io when a `CARGO_REGISTRY_TOKEN`
 repository secret is configured; without it, that step is skipped.
