@@ -9,13 +9,12 @@ readme = "README.md"
 repository = "https://github.com/benjaminjamesxyz/circuit-engine"
 keywords = ["svg", "schematic", "circuit", "diagram", "codegen"]
 categories = ["command-line-utilities", "graphics", "development-tools"]
-# reference images and rendered artifacts stay in the repository, not in the
-# published crate
+# the bulky reference images stay out of the published crate; the small SVG
+# renders stay in so the README pictures still resolve
 exclude = [
     "*.jpg",
     "*.gif",
     "*.png",
-    "bridge_rectifier.svg",
 ]
 
 [[bin]]

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 400" width="740" height="400" font-family="ui-sans-serif, system-ui, 'Segoe UI', sans-serif">
+  <rect width="740" height="400" fill="#10141c"/>
+  <g transform="translate(0,0)">
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 180 170 L 180 250 L 240 250" stroke="#dde3ec" stroke-width="2"/>
+    <path d="M 240 250 L 230 250 L 230 200 L 450 200 L 450 204 A 6 6 0 0 1 450 216 L 450 250 L 440 250" stroke="#dde3ec" stroke-width="2"/>
+    <path d="M 440 130 L 490 130 L 490 180 L 520 180 L 520 170" stroke="#dde3ec" stroke-width="2"/>
+    <path d="M 520 170 L 520 180 L 470 180 L 470 194 A 6 6 0 0 1 470 206 L 470 250 L 480 250" stroke="#dde3ec" stroke-width="2"/>
+    <path d="M 280 170 L 280 190 L 300 190 L 300 194 A 6 6 0 0 1 300 206 L 300 210" stroke="#dde3ec" stroke-width="2"/>
+    <path d="M 280 170 L 280 180 L 350 180 L 350 130 L 360 130" stroke="#dde3ec" stroke-width="2"/>
+    <path d="M 360 250 L 350 250 L 350 210 L 460 210 L 460 200 L 540 200 L 540 210" stroke="#dde3ec" stroke-width="2"/>
+    <path d="M 540 210 L 540 180 L 620 180 L 620 170" stroke="#dde3ec" stroke-width="2"/>
+    <path d="M 540 290 L 540 320" stroke="#4cc38a" stroke-width="2"/>
+    <path d="M 80 290 L 80 320 L 540 320" stroke="#4cc38a" stroke-width="2"/>
+    <path d="M 300 290 L 300 320 L 540 320" stroke="#4cc38a" stroke-width="2"/>
+    <path d="M 80 210 L 80 80 L 180 80 L 180 90" stroke="#ff7a70" stroke-width="2"/>
+    <polygon class="flow-arrow" points="80,138 76,150 84,150" fill="#ff7a70" stroke="none"/>
+    <path d="M 280 90 L 280 80 L 180 80 L 180 90" stroke="#ff7a70" stroke-width="2"/>
+    <polygon class="flow-arrow" points="223,80 235,84 235,76" fill="#ff7a70" stroke="none"/>
+    <path d="M 280 90 L 280 80 L 520 80 L 520 90" stroke="#ff7a70" stroke-width="2"/>
+    <polygon class="flow-arrow" points="407,80 395,76 395,84" fill="#ff7a70" stroke="none"/>
+    <path d="M 620 90 L 620 80 L 520 80 L 520 90" stroke="#ff7a70" stroke-width="2"/>
+    <polygon class="flow-arrow" points="563,80 575,84 575,76" fill="#ff7a70" stroke="none"/>
+  </g>
+  <circle cx="180" cy="90" r="3.2" fill="#ff7a70"/>
+  <circle cx="230" cy="250" r="3.2" fill="#dde3ec"/>
+  <circle cx="280" cy="90" r="3.2" fill="#ff7a70"/>
+  <circle cx="280" cy="180" r="3.2" fill="#dde3ec"/>
+  <circle cx="300" cy="320" r="3.2" fill="#4cc38a"/>
+  <circle cx="490" cy="180" r="3.2" fill="#dde3ec"/>
+  <circle cx="520" cy="90" r="3.2" fill="#ff7a70"/>
+  <circle cx="520" cy="170" r="3.2" fill="#dde3ec"/>
+  <circle cx="540" cy="200" r="3.2" fill="#dde3ec"/>
+  <circle cx="540" cy="320" r="3.2" fill="#4cc38a"/>
+  <g stroke="#4cc38a" stroke-width="2" stroke-linecap="round">
+    <line x1="526" y1="320" x2="554" y2="320"/>
+    <line x1="531" y1="325" x2="549" y2="325"/>
+    <line x1="536" y1="330" x2="544" y2="330"/>
+  </g>
+  <text x="558" y="332" font-size="10" fill="#9aa4b5" text-anchor="start">gnd</text>
+  <g transform="translate(400,130) rotate(0)" fill="none" stroke="#dde3ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="-40" y1="0" x2="-10" y2="0"/>
+    <line x1="-10" y1="-26" x2="-10" y2="26"/>
+    <line x1="10" y1="-26" x2="10" y2="26"/>
+    <line x1="10" y1="0" x2="40" y2="0"/>
+  </g>
+  <text x="400" y="100.6" font-size="13" font-weight="600" fill="#dde3ec" text-anchor="middle">C1</text>
+  <text x="400" y="170.2" font-size="12" font-weight="400" fill="#9aa4b5" text-anchor="middle">10uF</text>
+  <text x="400" y="183.5" font-size="10" font-style="italic" fill="#9aa4b5" text-anchor="middle">timing</text>
+  <g transform="translate(400,250) rotate(0)" fill="none" stroke="#dde3ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="-40" y1="0" x2="-10" y2="0"/>
+    <line x1="-10" y1="-26" x2="-10" y2="26"/>
+    <line x1="10" y1="-26" x2="10" y2="26"/>
+    <line x1="10" y1="0" x2="40" y2="0"/>
+  </g>
+  <text x="400" y="290.5" font-size="13" font-weight="600" fill="#dde3ec" text-anchor="middle">C2</text>
+  <text x="400" y="360.2" font-size="12" font-weight="400" fill="#9aa4b5" text-anchor="middle">10uF</text>
+  <g transform="translate(280,250) rotate(0)" fill="none" stroke="#dde3ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="0" r="32"/>
+    <line x1="-40" y1="0" x2="0" y2="0"/>
+    <line x1="0" y1="-28" x2="0" y2="28"/>
+    <line x1="0" y1="-16" x2="20" y2="-40"/>
+    <line x1="0" y1="16" x2="20" y2="40"/>
+    <polygon points="17,36 12,25 6,31" fill="#dde3ec" stroke="none"/>
+  </g>
+  <text x="326" y="276.5" font-size="13" font-weight="600" fill="#dde3ec" text-anchor="start">Q1</text>
+  <text x="326" y="296.2" font-size="12" font-weight="400" fill="#9aa4b5" text-anchor="start">BC547</text>
+  <g transform="translate(520,250) rotate(0)" fill="none" stroke="#dde3ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="0" r="32"/>
+    <line x1="-40" y1="0" x2="0" y2="0"/>
+    <line x1="0" y1="-28" x2="0" y2="28"/>
+    <line x1="0" y1="-16" x2="20" y2="-40"/>
+    <line x1="0" y1="16" x2="20" y2="40"/>
+    <polygon points="17,36 12,25 6,31" fill="#dde3ec" stroke="none"/>
+  </g>
+  <text x="566" y="248.6" font-size="13" font-weight="600" fill="#dde3ec" text-anchor="start">Q2</text>
+  <text x="566" y="268.2" font-size="12" font-weight="400" fill="#9aa4b5" text-anchor="start">BC547</text>
+  <g transform="translate(180,130) rotate(90)" fill="none" stroke="#dde3ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="-40" y1="0" x2="-28" y2="0"/>
+    <polyline points="-28,0 -24,-16 -16,16 -8,-16 0,16 8,-16 16,16 24,-16 28,0"/>
+    <line x1="28" y1="0" x2="40" y2="0"/>
+  </g>
+  <text x="210" y="128.6" font-size="13" font-weight="600" fill="#dde3ec" text-anchor="start">RB1</text>
+  <text x="210" y="148.2" font-size="12" font-weight="400" fill="#9aa4b5" text-anchor="start">47k</text>
+  <g transform="translate(520,130) rotate(90)" fill="none" stroke="#dde3ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="-40" y1="0" x2="-28" y2="0"/>
+    <polyline points="-28,0 -24,-16 -16,16 -8,-16 0,16 8,-16 16,16 24,-16 28,0"/>
+    <line x1="28" y1="0" x2="40" y2="0"/>
+  </g>
+  <text x="550" y="128.6" font-size="13" font-weight="600" fill="#dde3ec" text-anchor="start">RB2</text>
+  <text x="550" y="148.2" font-size="12" font-weight="400" fill="#9aa4b5" text-anchor="start">47k</text>
+  <g transform="translate(280,130) rotate(90)" fill="none" stroke="#dde3ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="-40" y1="0" x2="-28" y2="0"/>
+    <polyline points="-28,0 -24,-16 -16,16 -8,-16 0,16 8,-16 16,16 24,-16 28,0"/>
+    <line x1="28" y1="0" x2="40" y2="0"/>
+  </g>
+  <text x="310" y="128.6" font-size="13" font-weight="600" fill="#dde3ec" text-anchor="start">RC1</text>
+  <text x="310" y="148.2" font-size="12" font-weight="400" fill="#9aa4b5" text-anchor="start">1k</text>
+  <g transform="translate(620,130) rotate(90)" fill="none" stroke="#dde3ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="-40" y1="0" x2="-28" y2="0"/>
+    <polyline points="-28,0 -24,-16 -16,16 -8,-16 0,16 8,-16 16,16 24,-16 28,0"/>
+    <line x1="28" y1="0" x2="40" y2="0"/>
+  </g>
+  <text x="650" y="128.6" font-size="13" font-weight="600" fill="#dde3ec" text-anchor="start">RC2</text>
+  <text x="650" y="148.2" font-size="12" font-weight="400" fill="#9aa4b5" text-anchor="start">1k</text>
+  <g transform="translate(80,250) rotate(0)" fill="none" stroke="#dde3ec" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="0" y1="-40" x2="0" y2="-22"/>
+    <line x1="-22" y1="-22" x2="22" y2="-22"/>
+    <line x1="-11" y1="-10" x2="11" y2="-10"/>
+    <line x1="-22" y1="2" x2="22" y2="2"/>
+    <line x1="-11" y1="14" x2="11" y2="14"/>
+    <line x1="0" y1="14" x2="0" y2="40"/>
+    <text x="-32" y="-11.1" font-size="14" fill="#dde3ec" stroke="none" text-anchor="middle">+</text>
+  </g>
+  <text x="50" y="226.6" font-size="13" font-weight="600" fill="#dde3ec" text-anchor="end">V1</text>
+  <text x="50" y="280.2" font-size="12" font-weight="400" fill="#9aa4b5" text-anchor="end">9V</text>
+  <text class="mark" x="314" y="66.6" font-size="13" font-weight="600" fill="#dde3ec" text-anchor="start">output A</text>
+  <text class="mark" x="554" y="194.6" font-size="13" font-weight="600" fill="#dde3ec" text-anchor="start">output B (inverted)</text>
+  <text x="40" y="30" font-size="15" font-weight="600" fill="#c6ccd8">Astable multivibrator</text>
+  </g>
+</svg>

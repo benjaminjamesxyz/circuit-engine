@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 591 520" width="591" height="520" font-family="ui-sans-serif, system-ui, 'Segoe UI', sans-serif">
+  <rect width="591" height="520" fill="#ffffff"/>
+  <g transform="translate(51,0)">
+  <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 260 410 L 260 440" stroke="#2e8b57" stroke-width="2"/>
+    <path d="M 260 170 L 260 200 L 220 200 L 220 440 L 260 440" stroke="#2e8b57" stroke-width="2"/>
+    <path d="M 260 90 L 260 80 L 300 80 L 300 200 L 260 200 L 260 210" stroke="#232936" stroke-width="2"/>
+    <polygon class="flow-arrow" points="300,147 304,135 296,135" fill="#232936" stroke="none"/>
+    <path d="M 260 290 L 260 330" stroke="#6d28d9" stroke-width="3"/>
+    <polygon class="flow-arrow" points="260,317 264,305 256,305" fill="#6d28d9" stroke="none"/>
+  </g>
+  <circle cx="260" cy="440" r="3.2" fill="#2e8b57"/>
+  <g stroke="#2e8b57" stroke-width="2" stroke-linecap="round">
+    <line x1="246" y1="440" x2="274" y2="440"/>
+    <line x1="251" y1="445" x2="269" y2="445"/>
+    <line x1="256" y1="450" x2="264" y2="450"/>
+  </g>
+  <text x="278" y="452" font-size="10" fill="#5b6472" text-anchor="start">gnd</text>
+  <g transform="translate(260,370) rotate(90)" fill="none" stroke="#232936" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="-40" y1="0" x2="-10" y2="0"/>
+    <line x1="-10" y1="-26" x2="-10" y2="26"/>
+    <line x1="10" y1="-26" x2="10" y2="26"/>
+    <line x1="10" y1="0" x2="40" y2="0"/>
+  </g>
+  <text x="300" y="368.5" font-size="13" font-weight="600" fill="#232936" text-anchor="start">C1</text>
+  <text x="300" y="388.2" font-size="12" font-weight="400" fill="#5b6472" text-anchor="start">100n</text>
+  <text x="300" y="401.5" font-size="10" font-style="italic" fill="#5b6472" text-anchor="start">shunts highs; fc = 1/2πRC ≈ 1.6 kHz</text>
+  <g transform="translate(260,250) rotate(90)" fill="none" stroke="#232936" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="-40" y1="0" x2="-28" y2="0"/>
+    <polyline points="-28,0 -24,-16 -16,16 -8,-16 0,16 8,-16 16,16 24,-16 28,0"/>
+    <line x1="28" y1="0" x2="40" y2="0"/>
+  </g>
+  <text x="290" y="248.6" font-size="13" font-weight="600" fill="#232936" text-anchor="start">R1</text>
+  <text x="290" y="268.2" font-size="12" font-weight="400" fill="#5b6472" text-anchor="start">1k</text>
+  <text x="290" y="281.5" font-size="10" font-style="italic" fill="#5b6472" text-anchor="start">sets fc with C1</text>
+  <g transform="translate(260,130) rotate(0)" fill="none" stroke="#232936" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="0" cy="0" r="28"/>
+    <line x1="0" y1="-40" x2="0" y2="-28"/>
+    <line x1="0" y1="28" x2="0" y2="40"/>
+    <path d="M -14 -0.0 A 7 6 0 0 1 0 0.0"/>
+    <path d="M 14 0 A 7 6 0 0 1 0 -0.0"/>
+  </g>
+  <text x="230" y="106.6" font-size="13" font-weight="600" fill="#232936" text-anchor="end">V1</text>
+  <text x="230" y="160.2" font-size="12" font-weight="400" fill="#5b6472" text-anchor="end">1 V sine</text>
+  <text class="mark" x="274" y="58.5" font-size="13" font-weight="600" fill="#232936" text-anchor="start">signal in</text>
+  <text class="mark" x="274" y="314.5" font-size="13" font-weight="600" fill="#6d28d9" text-anchor="start">filtered output</text>
+  <text x="40" y="30" font-size="15" font-weight="600" fill="#39414e">RC low-pass filter</text>
+  </g>
+</svg>
