@@ -1,0 +1,16 @@
+name: probe
+on:
+  workflow_dispatch:
+jobs:
+  arm15:
+    runs-on: macos-15
+    steps:
+      - run: echo arm15
+  intel15:
+    runs-on: macos-15-intel
+    steps:
+      - run: echo intel15
+  latest:
+    runs-on: macos-latest
+    steps:
+      - run: echo latest
