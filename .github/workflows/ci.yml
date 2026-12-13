@@ -9,7 +9,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # the version must match rust-toolchain.toml
       - uses: dtolnay/rust-toolchain@stable
@@ -39,12 +39,12 @@ jobs:
 
       - name: Zoom contact sheets
         run: |
-          sudo apt-get update && sudo apt-get install -y librsvg2-bin
+          python3 -m pip install --break-system-packages pillow
           mkdir -p out/suite out/zoom
           for f in examples/*.cir; do
             b=$(basename "$f" .cir)
+            ./target/release/cir draw "$f" --theme light --scale 3 -o "out/suite/$b.light.png"
             ./target/release/cir draw "$f" --theme light -o "out/suite/$b.light.svg"
-            ./target/release/cir draw "$f" --theme dark  -o "out/suite/$b.dark.svg"
           done
           python3 tools/zoom.py out/suite out/suite out/zoom
 
