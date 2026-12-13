@@ -4,6 +4,25 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-13
+
+### Fixed
+
+- The left-shift estimate assumed a vertical part's label stack hung on the
+  left even when it is drawn on the right, so canvases were wider than their
+  content: the RC filter lost 51px of dead space, and figures with long part
+  notes are now framed tightly.
+- The README pictures carried the canvas padding; the gallery images are now
+  trimmed to their content, and they ship inside the crate package and the
+  release archives so the pictures resolve wherever the README is read.
+
+### Changed
+
+- README rewritten for human readers, with a gallery of renders.
+- Release pipeline: explicit toolchain input, PowerShell packaging for
+  Windows, current macOS runner labels, and current artifact action
+  versions (v7/v8).
+
 ## [0.1.0] - 2026-12-13
 
 First public release.

@@ -1,6 +1,6 @@
 [package]
 name = "circuit-engine"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 rust-version = "1.85"
 description = "AI-friendly circuit description language (CIR) with a CAD-style placement/routing scheduler that renders conventional schematics to SVG or PNG"

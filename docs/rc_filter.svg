@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 591 520" width="591" height="520" font-family="ui-sans-serif, system-ui, 'Segoe UI', sans-serif">
-  <rect width="591" height="520" fill="#ffffff"/>
-  <g transform="translate(51,0)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="29 6 450 461" width="450" height="461" font-family="ui-sans-serif, system-ui, 'Segoe UI', sans-serif">
+  <rect width="540" height="520" fill="#ffffff"/>
+  <g transform="translate(0,0)">
   <g fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     <path d="M 260 410 L 260 440" stroke="#2e8b57" stroke-width="2"/>
     <path d="M 260 170 L 260 200 L 220 200 L 220 440 L 260 440" stroke="#2e8b57" stroke-width="2"/>

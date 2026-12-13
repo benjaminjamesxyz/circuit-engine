@@ -233,7 +233,12 @@ fn left_shift(l: &Layout, theme: &Theme) -> f32 {
             None => continue,
         };
         if p.rot.rem_euclid(180) != 0 {
-            if p.label_left {
+            // chips and switches have no value anchor: their whole label stack
+            // sits on the wire-free side, which may be the left. Parts with a
+            // value anchor keep their labels on the right of the body in both
+            // the renderer and the collision boxes, so only the body counts.
+            let has_val_anchor = sym.labels.iter().any(|l| l.kind == LabelKind::Value);
+            if !has_val_anchor && p.label_left {
                 // labels extend left from the part's left edge
                 let est = p
                     .designator
