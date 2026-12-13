@@ -65,20 +65,28 @@ jobs:
           CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
         run: cargo build --release --locked --target ${{ matrix.target }}
 
-      - name: Package
+      - name: Package (unix)
+        if: matrix.os != 'windows-latest'
         shell: bash
         run: |
           mkdir -p dist
           cp "target/${{ matrix.target }}/release/cir${{ matrix.ext }}" dist/
           cp README.md LICENSE CHANGELOG.md dist/
           cd dist
-          if [ "${{ matrix.archive }}" = "zip" ]; then
-            zip -r "../cir-${{ matrix.target }}.zip" .
-          else
-            tar czf "../cir-${{ matrix.target }}.tar.gz" .
-          fi
+          tar czf "../cir-${{ matrix.target }}.tar.gz" .
           cd ..
-          sha256sum "cir-${{ matrix.target }}.${{ matrix.archive }}" > "cir-${{ matrix.target }}.sha256"
+          sha256sum "cir-${{ matrix.target }}.tar.gz" > "cir-${{ matrix.target }}.sha256"
+
+      - name: Package (windows)
+        if: matrix.os == 'windows-latest'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist -Force | Out-Null
+          Copy-Item "target/${{ matrix.target }}/release/cir.exe" dist/
+          Copy-Item README.md, LICENSE, CHANGELOG.md dist/
+          Compress-Archive -Path dist/* -DestinationPath "cir-${{ matrix.target }}.zip"
+          $hash = (Get-FileHash "cir-${{ matrix.target }}.zip" -Algorithm SHA256).Hash.ToLower()
+          "$hash  cir-${{ matrix.target }}.zip" | Out-File -Encoding ascii "cir-${{ matrix.target }}.sha256"
 
       - uses: actions/upload-artifact@v5
         with:
