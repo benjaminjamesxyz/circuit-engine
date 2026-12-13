@@ -1,0 +1,116 @@
+name: p2_no_dispatch
+run-name: release ${{ github.event.inputs.tag || github.ref_name }}
+
+# Cut a release by pushing a v* tag, or run this workflow by hand.
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: build ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            archive: tar.gz
+            ext: ""
+          - os: ubuntu-latest
+            target: aarch64-unknown-linux-gnu
+            archive: tar.gz
+            ext: ""
+          - os: macos-14
+            target: aarch64-apple-darwin
+            archive: tar.gz
+            ext: ""
+          - os: macos-13
+            target: x86_64-apple-darwin
+            archive: tar.gz
+            ext: ""
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            archive: zip
+            ext: ".exe"
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
+
+      - name: Install the aarch64 cross linker
+        if: matrix.target == 'aarch64-unknown-linux-gnu'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-aarch64-linux-gnu
+
+      - name: Add the target
+        run: rustup target add ${{ matrix.target }}
+
+      - name: Build
+        env:
+          CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
+        run: cargo build --release --locked --target ${{ matrix.target }}
+
+      - name: Package
+        shell: bash
+        run: |
+          mkdir -p dist
+          cp "target/${{ matrix.target }}/release/cir${{ matrix.ext }}" dist/
+          cp README.md LICENSE CHANGELOG.md dist/
+          cd dist
+          if [ "${{ matrix.archive }}" = "zip" ]; then
+            zip -r "../cir-${{ matrix.target }}.zip" .
+          else
+            tar czf "../cir-${{ matrix.target }}.tar.gz" .
+          fi
+          cd ..
+          sha256sum "cir-${{ matrix.target }}.${{ matrix.archive }}" > "cir-${{ matrix.target }}.sha256"
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: cir-${{ matrix.target }}
+          path: |
+            cir-${{ matrix.target }}.${{ matrix.archive }}
+            cir-${{ matrix.target }}.sha256
+          if-no-files-found: error
+
+  release:
+    name: publish the release
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: cir-*
+          path: dist
+          merge-multiple: true
+
+      - name: Checksums
+        run: |
+          cd dist
+          sha256sum cir-*.tar.gz cir-*.zip > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: gh release create "$TAG" dist/* --title "$TAG" --generate-notes
+
+      - name: Publish to crates.io
+        # skipped until a CARGO_REGISTRY_TOKEN secret is configured
+        if: ${{ secrets.CARGO_REGISTRY_TOKEN != '' }}
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: cargo publish --locked
