@@ -46,7 +46,8 @@ Grab a prebuilt binary from the
 cargo install --git https://github.com/benjaminjamesxyz/circuit-engine
 ```
 
-The binary is called `cir`. It has no runtime dependencies.
+The binary is called `cir`, and it needs nothing else installed — the PNG path
+draws with the fonts your system already has.
 
 ## Quick start
 
