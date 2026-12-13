@@ -501,12 +501,6 @@ pub(crate) fn place(circuit: &Circuit) -> Result<Solved<'_>, String> {
             x += w + CH_X;
         }
         let width = x - CH_X + MARGIN + 60.0; // +60: side labels on vertical parts
-        if std::env::var("CIR_DEBUG_PACK").is_ok() {
-            for (name, cell) in cells {
-                eprintln!("cell {name} col={} row={} cx={} cy={}", cell.col, cell.row, cell.cx, cell.cy);
-            }
-            eprintln!("ncols={ncols} col_w={col_w:?} width={width}");
-        }
         let mut y = MARGIN + title_h;
         let mut center_y = Vec::with_capacity(nrows as usize);
         for h in &row_h {
