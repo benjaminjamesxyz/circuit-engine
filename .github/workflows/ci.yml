@@ -48,10 +48,18 @@ jobs:
           done
           python3 tools/zoom.py out/suite out/suite out/zoom
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: zoom-sheets
           path: out/zoom
+
+      - name: Fetch the artifacts back
+        # proves the upload/download pair works before a release needs it
+        uses: actions/download-artifact@v8
+        with:
+          pattern: cir-*
+          path: back
+          merge-multiple: true
 
   build:
     # a host release binary on every push, so a commit always has an artifact
@@ -75,7 +83,7 @@ jobs:
           cd dist && tar czf "../cir-linux-x86_64.tar.gz" . && cd ..
           sha256sum cir-linux-x86_64.tar.gz > cir-linux-x86_64.sha256
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: cir-linux-x86_64
           path: |

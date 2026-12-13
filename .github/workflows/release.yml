@@ -88,7 +88,7 @@ jobs:
           $hash = (Get-FileHash "cir-${{ matrix.target }}.zip" -Algorithm SHA256).Hash.ToLower()
           "$hash  cir-${{ matrix.target }}.zip" | Out-File -Encoding ascii "cir-${{ matrix.target }}.sha256"
 
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         with:
           name: cir-${{ matrix.target }}
           path: |
@@ -106,7 +106,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           pattern: cir-*
           path: dist
