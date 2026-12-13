@@ -52,3 +52,33 @@ jobs:
         with:
           name: zoom-sheets
           path: out/zoom
+
+  build:
+    # a host release binary on every push, so a commit always has an artifact
+    name: build release binary
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.1
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Package
+        run: |
+          mkdir -p dist
+          cp target/release/cir dist/
+          cp README.md LICENSE CHANGELOG.md dist/
+          cd dist && tar czf "../cir-linux-x86_64.tar.gz" . && cd ..
+          sha256sum cir-linux-x86_64.tar.gz > cir-linux-x86_64.sha256
+
+      - uses: actions/upload-artifact@v5
+        with:
+          name: cir-linux-x86_64
+          path: |
+            cir-linux-x86_64.tar.gz
+            cir-linux-x86_64.sha256
+          if-no-files-found: error

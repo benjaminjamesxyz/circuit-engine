@@ -255,6 +255,23 @@ the binary; `tools/zoom.py` cuts 3x contact sheets of the label-densest
 region of every example for eyeballing. `tools/crop.py` crops one region out
 of a rendered SVG.
 
+## Releasing
+
+Every push builds a host release binary and uploads it as an artifact. A
+`v*` tag runs `.github/workflows/release.yml`, which builds the release
+binaries for Linux (x86_64, aarch64), macOS (Apple silicon, Intel) and
+Windows, packages each with the README, LICENSE and CHANGELOG, checksums
+them, and publishes a GitHub release with the archives attached.
+
+```sh
+# 1. bump the version in Cargo.toml, add a CHANGELOG entry, commit
+# 2. tag and push
+git tag v0.1.0 && git push origin v0.1.0
+```
+
+The same workflow publishes to crates.io when a `CARGO_REGISTRY_TOKEN`
+repository secret is configured; without it that step is skipped.
+
 Layout lives in `src/layout/` (passes above), routing in `src/route.rs`,
 symbols in `src/symbols.lib` (a small embedded glyph format: pins, label
 anchors, shapes), parser in `src/lang.rs`, renderer in `src/render.rs`, PNG
