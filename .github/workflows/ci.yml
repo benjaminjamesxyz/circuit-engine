@@ -11,8 +11,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # @master installs the toolchain pinned in rust-toolchain.toml
-      - uses: dtolnay/rust-toolchain@master
+      # the version must match rust-toolchain.toml
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.1
+          components: rustfmt, clippy
 
       - name: Formatting
         run: cargo fmt --check
