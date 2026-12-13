@@ -1,0 +1,9 @@
+circuit "LED driver"
+battery V1 9V
+switch SW1 spst
+resistor R1 330
+led D1 red
+net vcc: V1.+ SW1.1
+net a: SW1.2 R1.1
+net b: R1.2 D1.A
+net gnd: D1.K V1.-

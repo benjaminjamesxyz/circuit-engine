@@ -1,0 +1,15 @@
+circuit "Series pass regulator"
+battery V1 12V
+npn Q1 TIP31
+zener D1 5V1
+resistor RS 470
+resistor RL 100
+capacitor_pol C1 100uF
+net vcc: V1.+ Q1.C RS.1
+net ref: RS.2 D1.K Q1.B
+net out: Q1.E C1.+ RL.1
+net gnd: V1.- D1.A C1.- RL.2
+flow vcc
+mark out "regulated ≈ 4.4 V" at C1.+
+note Q1 "series pass element"
+note D1 "5.1 V reference"

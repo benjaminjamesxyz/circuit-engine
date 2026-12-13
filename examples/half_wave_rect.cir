@@ -1,0 +1,20 @@
+circuit "Half-wave rectifier"
+vsource V1 "230 V AC mains"
+transformer T1
+diode D1 1N4007
+resistor RL 1k
+net pri: V1.+ T1.p1
+net pri_r: V1.- T1.p2
+net sec: T1.s1 D1.A
+net out: D1.K RL.1
+net gnd: T1.s2 RL.2
+flow pri
+mark sec "≈ 12 V AC" at D1.A
+note D1 "conducts when V+ > 0.7 V"
+note RL "load — sees the pulsed DC"
+orient D1 v
+orient RL v
+place V1 at 0 0
+place T1 at 1 0
+place D1 at 2 0
+place RL at 2 1

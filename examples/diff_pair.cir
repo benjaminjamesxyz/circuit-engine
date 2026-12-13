@@ -1,0 +1,24 @@
+circuit "Differential pair"
+battery V1 12V
+isource I1 1mA
+npn Q1 BC547
+npn Q2 BC547
+resistor RC1 4k7
+resistor RC2 4k7
+net vcc: V1.+ RC1.1 RC2.1
+net em: Q1.E Q2.E I1.+
+net tail: I1.-
+net gnd: V1.-
+net outA: RC1.2 Q1.C
+net outB: RC2.2 Q2.C
+net inA: Q1.B
+net inB: Q2.B
+mark outA "output A (inverted)" at Q1.C
+mark outB "output B" at Q2.C
+note I1 "tail current source"
+place V1 at 0 1
+place RC1 at 2 0
+place RC2 at 4 0
+place Q1 at 2 1
+place Q2 at 4 1
+place I1 at 3 2

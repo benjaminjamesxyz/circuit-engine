@@ -1,0 +1,22 @@
+circuit "Complementary push-pull follower"
+battery V1 9V
+npn Q1 BC547
+pnp Q2 BC557
+diode D1
+diode D2
+resistor RB 10k
+capacitor CIN 1uF
+capacitor COUT 10uF
+net vcc: V1.+ Q1.C Q2.E RB.1
+net gnd: V1.- 
+net in: CIN.2 D1.A D2.A RB.2
+net b2: D2.K Q2.B
+net b1: D1.K Q1.B
+net out: Q1.E Q2.C COUT.1
+net out2: COUT.2
+net vin: CIN.1
+orient Q2 180
+mark out "push-pull output" at COUT.1
+note Q1 "sources current"
+note Q2 "sinks current"
+note D1 "V_BE bias diode"

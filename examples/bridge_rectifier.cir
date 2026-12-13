@@ -1,0 +1,23 @@
+circuit "Full-wave bridge rectifier"
+vsource V1 "230 V AC"
+transformer T1
+diode_bridge BR
+resistor RL 1k
+signal_ground GND
+net acp: V1.+ T1.p1
+net acn: V1.- T1.p2
+net acA: T1.s1 BR.ac1
+net acB: T1.s2 BR.ac2
+net plus: BR.+ RL.1
+net 0v: BR.- RL.2 GND.1
+emph plus
+mark acA "6 V AC" at BR.ac1
+mark plus "≈ 7 V peak pulsating DC" at RL.1
+note BR "4-diode bridge"
+note RL "load"
+place V1 at 0 1
+place T1 at 1 1
+place BR at 3 1
+place RL at 5 1
+orient RL v
+place GND at 5 3

@@ -1,0 +1,14 @@
+circuit "RC low-pass filter"
+vsource V1 "1 V sine"
+resistor R1 1k
+capacitor C1 100n
+net in: V1.+ R1.1
+net out: R1.2 C1.1
+net gnd: V1.- C1.2
+flow in
+flow out
+mark in "signal in" at V1.+
+mark out "filtered output" at R1.2
+emph out
+note R1 "sets fc with C1"
+note C1 "shunts highs; fc = 1/2πRC ≈ 1.6 kHz"

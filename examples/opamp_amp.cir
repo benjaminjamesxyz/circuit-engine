@@ -1,0 +1,9 @@
+circuit "Non-inverting amplifier"
+vsource V1 1V
+opamp U1
+resistor RF 10k
+resistor RG 1k
+net in: V1.+ U1.+
+net gnd: V1.- RG.2
+net fb: U1.- RF.2 RG.1
+net out: U1.out RF.1

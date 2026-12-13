@@ -1,0 +1,18 @@
+circuit "Colpitts oscillator"
+battery V1 9V
+npn Q1 BC547
+inductor RF 100uH
+capacitor C1 1n
+capacitor C2 10n
+resistor RB1 47k
+capacitor CB 10n
+net vcc: V1.+ RF.1 RB1.1
+net col: RF.2 Q1.C C1.1
+net tap: Q1.E C1.2 C2.1
+net bb: RB1.2 Q1.B CB.2
+net gnd: V1.- C2.2
+net bin: CB.1
+mark col "RF output" at Q1.C
+note C1 "feedback divider"
+note C2 "feedback divider"
+note RF "RF choke"

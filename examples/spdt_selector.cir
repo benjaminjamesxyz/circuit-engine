@@ -1,0 +1,13 @@
+circuit "Power source selector"
+battery V1 9V
+vsource V2 "12 V adapter"
+spdt SW1
+lamp L1 9V
+net bat: V1.+ SW1.A
+net ad: V2.+ SW1.B
+net sw: SW1.COM L1.1
+net gnd: V1.- V2.- L1.2
+mark bat "battery" at SW1.A
+mark ad "adapter" at V2.+
+mark sw "selected source"
+note SW1 "selector"

@@ -1,0 +1,15 @@
+circuit "MOSFET lamp switch"
+battery V1 12V
+nmos M1 IRF540
+lamp L1 12V
+resistor RG 100
+net vcc: V1.+ L1.1
+net dr: L1.2 M1.D
+net gnd: V1.- M1.S
+net gin: RG.1
+net gs: RG.2 M1.G
+flow vcc
+mark dr "switched 12 V" at L1.2
+mark gs "on at V_GS > 2 V" at M1.G
+note M1 "logic-level MOSFET"
+note L1 "12 V lamp"

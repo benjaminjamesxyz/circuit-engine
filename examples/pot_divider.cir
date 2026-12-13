@@ -1,0 +1,10 @@
+circuit "Adjustable divider"
+battery V1 9V
+potentiometer RV 10k
+lamp L1 6V
+net vcc: V1.+ RV.1
+net w: RV.w L1.1
+net gnd: V1.- RV.2 L1.2
+flow w
+mark w "0 – 9 V adjustable" at RV.w
+note RV "turn the shaft"

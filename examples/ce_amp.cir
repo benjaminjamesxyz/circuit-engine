@@ -1,0 +1,17 @@
+circuit "Common-emitter amplifier"
+vsource V1 12V
+npn Q1 2N2222
+resistor RC 4.7k
+resistor RE 1k
+resistor RB1 100k
+resistor RB2 22k
+capacitor CIN 10uF
+capacitor COUT 10uF
+capacitor CE 100uF
+net vcc: V1.+ RC.1 RB1.1
+net gnd: V1.- RE.2 RB2.2 CE.2
+net bias: RB1.2 RB2.1 Q1.B CIN.2
+net em: Q1.E RE.1 CE.1
+net col: Q1.C RC.2 COUT.1
+net in: CIN.1
+net out: COUT.2

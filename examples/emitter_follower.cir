@@ -1,0 +1,19 @@
+circuit "Emitter follower"
+battery V1 12V
+npn Q1 BC547
+resistor R1 10k
+resistor R2 10k
+resistor RE 1k
+capacitor CIN 1uF
+capacitor COUT 10uF
+net vcc: V1.+ R1.1 Q1.C
+net gnd: V1.- R2.2 RE.2
+net in: CIN.2 R1.2 R2.1 Q1.B
+net em: Q1.E RE.1 COUT.1
+net out: COUT.2
+net vin: CIN.1
+flow vcc
+mark em "gain ≈ 1, high current" at RE.1
+mark vin "signal in" at CIN.1
+note Q1 "no voltage gain, current gain"
+note RE "emitter load"

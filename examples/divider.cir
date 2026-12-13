@@ -1,0 +1,10 @@
+circuit "Voltage divider"
+battery V1 12V
+resistor R1 10k
+resistor R2 10k
+net supply: V1.+ R1.1
+net out: R1.2 R2.1
+net gnd: V1.- R2.2
+flow supply
+mark supply "12 V in"
+mark out "6 V — half the input" at R2.1

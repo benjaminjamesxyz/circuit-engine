@@ -1,0 +1,6 @@
+[toolchain]
+# Pinned so every machine and CI builds the same compiler.
+# The declared MSRV stays lower (see Cargo.toml `rust-version`).
+channel = "1.100.1"
+components = ["rustfmt", "clippy"]
+profile = "minimal"

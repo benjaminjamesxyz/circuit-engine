@@ -1,0 +1,13 @@
+circuit "Inverting amplifier"
+vsource V1 "1 V AC"
+opamp U1
+resistor RIN 1k
+resistor RF 10k
+net in: V1.+ RIN.1
+net neg: RIN.2 RF.2 U1.-
+net out: U1.out RF.1
+net gnd: V1.- U1.+
+emph out
+mark neg "virtual ground" at U1.-
+mark out "gain = −Rf/Rin = −10" at U1.out
+note RF "feedback path"

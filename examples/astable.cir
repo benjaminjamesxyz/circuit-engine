@@ -1,0 +1,29 @@
+circuit "Astable multivibrator"
+battery V1 9V
+npn Q1 BC547
+npn Q2 BC547
+resistor RC1 1k
+resistor RC2 1k
+resistor RB1 47k
+resistor RB2 47k
+capacitor C1 10uF
+capacitor C2 10uF
+net vcc: V1.+ RC1.1 RC2.1 RB1.1 RB2.1
+net gnd: V1.- Q1.E Q2.E
+net col1: RC1.2 Q1.C C1.1
+net col2: RC2.2 Q2.C C2.1
+net b1: RB1.2 Q1.B C2.2
+net b2: RB2.2 Q2.B C1.2
+flow vcc
+mark col1 "output A" at Q1.C
+mark col2 "output B (inverted)" at Q2.C
+note C1 "timing"
+place V1 at 0 1
+place RB1 at 1 0
+place RC1 at 2 0
+place Q1 at 2 1
+place C1 at 3 0
+place RB2 at 4 0
+place Q2 at 4 1
+place RC2 at 5 0
+place C2 at 3 1

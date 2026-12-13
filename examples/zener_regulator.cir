@@ -1,0 +1,17 @@
+circuit "Zener shunt regulator"
+battery V1 12V
+resistor RS 100
+zener D1 5V1
+resistor RL 500
+net in: V1.+ RS.1
+net mid: RS.2 D1.K RL.1
+net gnd: V1.- D1.A RL.2
+emph mid
+mark mid "regulated 5.1 V out" at RL.1
+note D1 "clamps at 5.1 V"
+note RS "drops the excess 6.9 V"
+note RL "load"
+place V1 at 0 0
+place RS at 1 0
+place D1 at 2 0
+place RL at 3 0

@@ -1,0 +1,16 @@
+circuit "Parallel RLC — resonance"
+vsource V1 "1 V AC sweep"
+resistor R1 1k
+inductor L1 10mH
+capacitor C1 1uF
+net top: V1.+ R1.1 L1.1 C1.1
+net gnd: V1.- R1.2 L1.2 C1.2
+emph top
+mark top "same voltage across all branches"
+mark top "f0 = 1/2pi*sqrt(LC) ≈ 1.6 kHz" at C1.1
+note R1 "Q ≈ 32"
+note L1 "magnetic"
+note C1 "electric"
+place R1 at 1 1
+place L1 at 2 1
+place C1 at 3 1

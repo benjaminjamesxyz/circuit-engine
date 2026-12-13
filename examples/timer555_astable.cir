@@ -1,0 +1,15 @@
+circuit "555 astable"
+battery V1 9V
+chip555 U1
+resistor RA 1k
+resistor RB 47k
+capacitor C1 10uF
+net vcc: V1.+ U1.VCC U1.RST RA.1
+net cha: RA.2 U1.DIS RB.1
+net trg: RB.2 U1.THR U1.TRG C1.1
+net gnd: V1.- U1.GND C1.2
+net out: U1.OUT
+flow vcc
+mark out "≈ 1.4 Hz square wave" at U1.OUT
+mark trg "C1 charges via RA+RB, discharges via RB" at C1.1
+note C1 "timing capacitor"

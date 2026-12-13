@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # @master installs the toolchain pinned in rust-toolchain.toml
+      - uses: dtolnay/rust-toolchain@master
+
+      - name: Formatting
+        run: cargo fmt --check
+
+      - name: Lints
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Tests
+        run: cargo test
+
+      - name: Release build
+        run: cargo build --release
+
+      - name: Geometry audit
+        # budget 4: one-cell ground/ink wire overlaps in spdt_selector and
+        # transformer_bridge (see README known limitations)
+        run: python3 tools/geom_audit.py --max 4 ./target/release/cir examples/*.cir
+
+      - name: Fuzz
+        run: python3 tools/fuzz.py ./target/release/cir 200 5
+
+      - name: Zoom contact sheets
+        run: |
+          sudo apt-get update && sudo apt-get install -y librsvg2-bin
+          mkdir -p out/suite out/zoom
+          for f in examples/*.cir; do
+            b=$(basename "$f" .cir)
+            ./target/release/cir draw "$f" --theme light -o "out/suite/$b.light.svg"
+            ./target/release/cir draw "$f" --theme dark  -o "out/suite/$b.dark.svg"
+          done
+          python3 tools/zoom.py out/suite out/suite out/zoom
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zoom-sheets
+          path: out/zoom

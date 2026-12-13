@@ -1,0 +1,527 @@
+# Symbol library for circuit-engine.
+# Grid: 10px. Origin: symbol center. Pins sit on the box edge along their dominant axis.
+# Sections: alias <names> | pin <name> (x,y) | palias <from=to ...> | ref (x,y) [align] | val (x,y) [align] | draw { shapes }
+# Shapes: line x1 y1 x2 y2 | poly/pgon x y ... | circle cx cy r | dot x y | arc cx cy rx ry a0 a1 | text "s" x y [size] | tri x1 y1 x2 y2 x3 y3
+
+resistor { alias res r
+  pin 1 (-40,0)
+  pin 2 (40,0)
+  ref (0,-24) mid
+  val (0,26) mid
+  draw {
+    line -40 0 -28 0
+    poly -28 0 -24 -16 -16 16 -8 -16 0 16 8 -16 16 16 24 -16 28 0
+    line 28 0 40 0
+  }
+}
+
+capacitor { alias cap c
+  pin 1 (-40,0)
+  pin 2 (40,0)
+  ref (0,-34) mid
+  val (0,36) mid
+  draw {
+    line -40 0 -10 0
+    line -10 -26 -10 26
+    line 10 -26 10 26
+    line 10 0 40 0
+  }
+}
+
+capacitor_pol { alias ecap cp polar
+  pin + (-40,0)
+  pin - (40,0)
+  palias 1=+ 2=- p=+ n=- pos=+ neg=-
+  ref (0,-34) mid
+  val (0,36) mid
+  draw {
+    line -40 0 -10 0
+    line -10 -26 -10 26
+    arc 10 0 14 26 -90 90
+    line 20 0 40 0
+    text + -14 -20 14
+  }
+}
+
+inductor { alias ind coil l
+  pin 1 (-40,0)
+  pin 2 (40,0)
+  ref (0,-24) mid
+  val (0,26) mid
+  draw {
+    arc -26 0 13 13 180 360
+    arc 0 0 13 13 180 360
+    arc 26 0 13 13 180 360
+  }
+}
+
+diode { alias d
+  pin A (-40,0)
+  pin K (40,0)
+  palias 1=A 2=K an=A ka=K
+  ref (0,-24) mid
+  val (0,26) mid
+  draw {
+    line -40 0 -18 0
+    pgon -18 -14 -18 14 14 0
+    line 14 -14 14 14
+    line 14 0 40 0
+  }
+}
+
+led {
+  pin A (-40,0)
+  pin K (40,0)
+  palias 1=A 2=K an=A ka=K
+  ref (0,-32) mid
+  val (0,26) mid
+  draw {
+    line -40 0 -18 0
+    pgon -18 -14 -18 14 14 0
+    line 14 -14 14 14
+    line 14 0 40 0
+    line -12 -18 -6 -24
+    tri -5 -25 -11 -23 -7 -19
+    line 0 -18 6 -24
+    tri 7 -25 1 -23 5 -19
+  }
+}
+
+zener { alias zen
+  pin A (-40,0)
+  pin K (40,0)
+  palias 1=A 2=K an=A ka=K
+  ref (0,-24) mid
+  val (0,26) mid
+  draw {
+    line -40 0 -18 0
+    pgon -18 -14 -18 14 14 0
+    line 14 -14 14 14
+    line 6 -14 14 -6
+    line 22 6 14 14
+    line 14 0 40 0
+  }
+}
+
+npn {
+  pin B (-40,0)
+  pin C (20,-40)
+  pin E (20,40)
+  palias b=B c=C e=E
+  ref (46,-6) start
+  val (46,14) start
+  draw {
+    circle 0 0 32
+    line -40 0 0 0
+    line 0 -28 0 28
+    line 0 -16 20 -40
+    line 0 16 20 40
+    tri 17 36 12 25 6 31
+  }
+}
+
+pnp {
+  pin B (-40,0)
+  pin C (20,-40)
+  pin E (20,40)
+  palias b=B c=C e=E
+  ref (46,-6) start
+  val (46,14) start
+  draw {
+    circle 0 0 32
+    line -40 0 0 0
+    line 0 -28 0 28
+    line 0 -16 20 -40
+    line 0 16 20 40
+    tri 6 22 17 27 11 33
+  }
+}
+
+nmos {
+  pin G (-40,0)
+  pin D (20,-40)
+  pin S (20,40)
+  palias g=G d=D s=S
+  ref (46,-6) start
+  val (46,14) start
+  draw {
+    line -40 0 -24 0
+    line -24 -20 -24 20
+    line -14 -26 -14 -8
+    line -14 -4 -14 4
+    line -14 26 -14 8
+    line -14 -20 20 -40
+    line -14 20 20 40
+    tri -11 22 -16 27 -6 25
+  }
+}
+
+pmos {
+  pin G (-40,0)
+  pin D (20,-40)
+  pin S (20,40)
+  palias g=G d=D s=S
+  ref (46,-6) start
+  val (46,14) start
+  draw {
+    line -40 0 -24 0
+    line -24 -20 -24 20
+    line -14 -26 -14 -8
+    line -14 -4 -14 4
+    line -14 26 -14 8
+    line -14 -20 20 -40
+    line -14 20 20 40
+    tri 14 34 9 29 5 39
+  }
+}
+
+opamp { alias u
+  pin + (-40,-20)
+  pin - (-40,20)
+  pin out (40,0)
+  palias p=+ n=- inm=- inp=+ pos=+ neg=- o=out
+  ref (0,-50) mid
+  val (0,52) mid
+  draw {
+    pgon -40 -40 -40 40 40 0
+    text + -30 -16 14
+    text - -30 10 14
+  }
+}
+
+battery { alias bat batt
+  pin + (0,-40)
+  pin - (0,40)
+  palias 1=+ 2=- p=+ n=- pos=+ neg=-
+  ref (-30,-28) end
+  val (-30,26) end
+  draw {
+    line 0 -40 0 -22
+    line -22 -22 22 -22
+    line -11 -10 11 -10
+    line -22 2 22 2
+    line -11 14 11 14
+    line 0 14 0 40
+    text + -32 -16 14
+  }
+}
+
+vsource { alias v vac vsrc source
+  pin + (0,-40)
+  pin - (0,40)
+  palias 1=+ 2=- p=+ n=- pos=+ neg=-
+  ref (-30,-28) end
+  val (-30,26) end
+  draw {
+    circle 0 0 28
+    line 0 -40 0 -28
+    line 0 28 0 40
+    arc -7 0 7 6 180 360
+    arc 7 0 7 6 0 180
+  }
+}
+
+isource { alias i isrc
+  pin + (0,-40)
+  pin - (0,40)
+  palias 1=+ 2=- p=+ n=- pos=+ neg=-
+  ref (-30,-28) end
+  val (-30,26) end
+  draw {
+    circle 0 0 28
+    line 0 -40 0 -28
+    line 0 28 0 40
+    line 0 -14 0 14
+    tri 0 -14 -5 -4 5 -4
+  }
+}
+
+switch { alias sw spst
+  pin 1 (-40,0)
+  pin 2 (40,0)
+  ref (0,-30) mid
+  val (0,26) mid
+  draw {
+    line -40 0 -14 0
+    line 14 0 40 0
+    dot -14 0
+    dot 14 0
+    line -14 0 18 -20
+  }
+}
+
+lamp {
+  pin 1 (-40,0)
+  pin 2 (40,0)
+  ref (0,-32) mid
+  val (0,34) mid
+  draw {
+    line -40 0 -22 0
+    line 22 0 40 0
+    circle 0 0 22
+    line -15 -15 15 15
+    line -15 15 15 -15
+  }
+}
+
+fuse {
+  pin 1 (-40,0)
+  pin 2 (40,0)
+  ref (0,-22) mid
+  val (0,24) mid
+  draw {
+    line -40 0 -18 0
+    pgon -18 -10 18 -10 18 10 -18 10
+    line -18 0 18 0
+    line 18 0 40 0
+  }
+}
+
+potentiometer { alias pot
+  pin 1 (-40,0)
+  pin 2 (40,0)
+  pin w (0,-40)
+  palias 3=w wiper=w
+  ref (46,-6) start
+  val (46,14) start
+  draw {
+    line -40 0 -28 0
+    poly -28 0 -24 -16 -16 16 -8 -16 0 16 8 -16 16 16 24 -16 28 0
+    line 28 0 40 0
+    line 0 -40 0 -20
+    tri 0 -14 -4 -22 4 -22
+  }
+}
+
+crystal { alias xtal x y
+  pin 1 (-40,0)
+  pin 2 (40,0)
+  ref (0,-30) mid
+  val (0,28) mid
+  draw {
+    line -40 0 -16 0
+    line 16 0 40 0
+    line -16 -18 -16 18
+    line 16 -18 16 18
+    pgon -8 -12 8 -12 8 12 -8 12
+  }
+}
+
+transformer { alias xfmr trans
+  pin p1 (-40,-20)
+  pin p2 (-40,20)
+  pin s1 (40,-20)
+  pin s2 (40,20)
+  pin ct (40,0)
+  palias 1=p1 2=p2 3=s1 4=s2 c=ct tap=ct
+  ref (0,-34) mid
+  val (0,42) mid
+  draw {
+    line -40 -20 -20 -20
+    line -40 20 -20 20
+    arc -20 -15 5 5 90 270
+    arc -20 -5 5 5 90 270
+    arc -20 5 5 5 90 270
+    arc -20 15 5 5 90 270
+    line 20 -20 40 -20
+    line 20 20 40 20
+    line 20 0 40 0
+    arc 20 -15 5 5 -90 90
+    arc 20 -5 5 5 -90 90
+    arc 20 5 5 5 -90 90
+    arc 20 15 5 5 -90 90
+    line -4 -26 -4 26
+    line 4 -26 4 26
+  }
+}
+
+diode_bridge { alias dbridge bridge
+  pin ac1 (0,-40)
+  pin + (40,0)
+  pin ac2 (0,40)
+  pin - (-40,0)
+  palias a=ac1 b=ac2 p=+ n=-
+  ref (46,-14) start
+  val (46,6) start
+  draw {
+line 0 -40 40 0
+line 40 0 0 40
+line 0 40 -40 0
+line -40 0 0 -40
+tri 18.6 -31.3 8.7 -21.4 26.4 -13.6
+line 33.1 -16.8 23.2 -6.9
+tri 8.7 21.4 18.6 31.3 26.4 13.6
+line 23.2 6.9 33.1 16.8
+tri -31.3 -18.6 -21.4 -8.7 -13.6 -26.4
+line -16.8 -33.1 -6.9 -23.2
+tri -21.4 8.7 -31.3 18.6 -13.6 26.4
+line -6.9 23.2 -16.8 33.1
+  }
+}
+
+pushbutton { alias pb push switch_no
+  pin 1 (-40,0)
+  pin 2 (40,0)
+  ref (0,-40) mid
+  val (0,26) mid
+  draw {
+    line -40 0 -14 0
+    dot -14 0
+    line 14 0 40 0
+    dot 14 0
+    line -14 -20 14 -20
+    line 0 -20 0 -32
+  }
+}
+
+motor { alias m mot
+  pin 1 (-40,0)
+  pin 2 (40,0)
+  ref (0,-34) mid
+  val (0,34) mid
+  draw {
+    line -40 0 -24 0
+    line 24 0 40 0
+    circle 0 0 24
+    text M 0 0 13
+  }
+}
+
+speaker { alias spk loud
+  pin 1 (-40,0)
+  pin 2 (40,0)
+  ref (0,-30) mid
+  val (0,28) mid
+  draw {
+    line -40 0 -14 0
+    pgon -14 -10 -4 -10 -4 10 -14 10
+    pgon -4 -10 -4 10 20 18 20 -18
+    line 20 0 40 0
+  }
+}
+
+ldr { alias photoresistor
+  pin 1 (-40,0)
+  pin 2 (40,0)
+  ref (0,-42) mid
+  val (0,40) mid
+  draw {
+    line -40 0 -28 0
+    poly -28 0 -24 -10 -16 10 -8 -10 0 10 8 -10 16 10 24 -10 28 0
+    line 28 0 40 0
+    circle 0 0 30
+    line -6 -28 4 -18
+    tri 4 -18 -2 -18 2 -24
+    line 8 -34 18 -24
+    tri 18 -24 12 -24 16 -30
+  }
+}
+
+thermistor { alias ntcs
+  pin 1 (-40,0)
+  pin 2 (40,0)
+  ref (0,-30) mid
+  val (0,26) mid
+  draw {
+    line -40 0 -28 0
+    poly -28 0 -24 -10 -16 10 -8 -10 0 10 8 -10 16 10 24 -10 28 0
+    line 28 0 40 0
+    line -24 -18 24 18
+  }
+}
+
+schottky { alias schottkyd
+  pin A (-40,0)
+  pin K (40,0)
+  palias 1=A 2=K an=A ka=K
+  ref (0,-30) mid
+  val (0,26) mid
+  draw {
+    line -40 0 -18 0
+    pgon -18 -14 -18 14 14 0
+    line 14 -14 14 14
+    line 14 -14 22 -22
+    line 14 14 22 22
+    line 14 0 40 0
+  }
+}
+
+photodiode { alias pd
+  pin A (-40,0)
+  pin K (40,0)
+  palias 1=A 2=K an=A ka=K
+  ref (0,-40) mid
+  val (0,26) mid
+  draw {
+    line -40 0 -18 0
+    pgon -18 -14 -18 14 14 0
+    line 14 -14 14 14
+    line 14 0 40 0
+    line 10 -30 0 -20
+    tri 0 -20 6 -20 2 -26
+    line 24 -24 14 -14
+    tri 14 -14 20 -14 16 -20
+  }
+}
+
+signal_ground { alias sgnd
+  pin 1 (0,-40)
+  ref (40,-20) start
+  draw {
+    line 0 -40 0 -10
+    line -16 -10 16 -10
+    line -9 -2 9 -2
+    line -4 6 4 6
+  }
+}
+
+antenna { alias ant
+  pin 1 (0,40)
+  ref (40,0) start
+  draw {
+    line 0 40 0 -16
+    line -16 -40 0 -24
+    line 16 -40 0 -24
+  }
+}
+
+chip555 { alias ic555 timer
+  pin VCC (-40,-30)
+  pin RST (-40,-10)
+  pin TRG (-40,10)
+  pin GND (-40,30)
+  pin DIS (40,-30)
+  pin THR (40,-10)
+  pin CTL (40,10)
+  pin OUT (40,30)
+  palias 8=VCC 4=RST 6=THR 7=DIS 5=CTL 3=OUT 2=TRG 1=GND
+  ref (0,-48) mid
+  draw {
+    pgon -40 -40 40 -40 40 40 -40 40
+    text "555" 0 0 14
+    text VCC -18 -26 7
+    text RST -18 -6 7
+    text TRG -18 14 7
+    text GND -18 34 7
+    text DIS 18 -26 7
+    text THR 18 -6 7
+    text CTL 18 14 7
+    text OUT 18 34 7
+  }
+}
+
+spdt { alias sw_spdt
+  pin COM (-40,0)
+  pin A (40,-40)
+  pin B (40,40)
+  ref (0,-52) mid
+  draw {
+    line -40 0 -14 0
+    dot -14 0
+    line 40 -40 14 -40
+    dot 14 -40
+    line 40 40 14 40
+    dot 14 40
+    line -14 0 14 -40
+  }
+}

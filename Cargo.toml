@@ -1,0 +1,25 @@
+[package]
+name = "circuit-engine"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "AI-friendly circuit description language (CIR) with a CAD-style placement/routing scheduler that renders conventional schematics to SVG or PNG"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/benjaminjamesxyz/circuit-engine"
+keywords = ["svg", "schematic", "circuit", "diagram", "codegen"]
+categories = ["command-line-utilities", "graphics", "development-tools"]
+
+[[bin]]
+name = "cir"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+resvg = { version = "0.50", default-features = false, features = ["text", "system-fonts"] }
+tiny-skia = "0.12"
+usvg = { version = "0.50", default-features = false, features = ["text", "system-fonts"] }
+
+[profile.release]
+lto = true
+strip = true

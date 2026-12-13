@@ -1,0 +1,13 @@
+circuit "Op-amp integrator"
+vsource V1 "square wave"
+opamp U1
+resistor R1 10k
+capacitor C1 100n
+net in: V1.+ R1.1
+net neg: R1.2 C1.2 U1.-
+net out: U1.out C1.1
+net gnd: V1.- U1.+
+mark out "ramp on every edge" at U1.out
+mark neg "virtual ground" at U1.-
+note C1 "integrates I = V/R"
+note R1 "input resistor"

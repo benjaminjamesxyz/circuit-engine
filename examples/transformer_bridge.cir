@@ -1,0 +1,27 @@
+circuit "Transformer + bridge PSU"
+vsource V1 "230 V AC"
+transformer T1 "230/12 V"
+diode D1
+diode D2
+diode D3
+diode D4
+capacitor_pol C1 1000uF
+resistor RL 500
+net pri: V1.+ T1.p1
+net pri2: V1.- T1.p2
+net acA: T1.s1 D1.A D3.K
+net acB: T1.s2 D2.A D4.K
+net plus: D1.K D2.K C1.+ RL.1
+net 0v: D3.A D4.A C1.- RL.2
+flow pri
+mark pri "230 V mains" at V1.+
+mark plus "≈ 15 V DC" at C1.+
+note T1 "steps down to 12 V AC"
+place V1 at 0 0
+place T1 at 1 0
+place D1 at 3 0
+place D3 at 3 1
+place D2 at 5 0
+place D4 at 5 1
+place C1 at 6 0
+place RL at 6 1

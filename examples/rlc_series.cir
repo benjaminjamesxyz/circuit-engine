@@ -1,0 +1,19 @@
+circuit "Series RLC — resonance"
+vsource V1 "1 V AC sweep"
+resistor R1 100
+inductor L1 10mH
+capacitor C1 1uF
+net in: V1.+ R1.1
+net mid1: R1.2 L1.1
+net mid2: L1.2 C1.1
+net gnd: V1.- C1.2
+flow in
+emph mid2
+mark mid2 "X_L = X_C at f0" at C1.1
+note R1 "sets Q ≈ 1"
+note L1 "magnetic energy"
+note C1 "electric energy"
+place V1 at 0 0
+place R1 at 1 0
+place L1 at 2 0
+place C1 at 3 0
