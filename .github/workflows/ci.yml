@@ -48,7 +48,7 @@ jobs:
           done
           python3 tools/zoom.py out/suite out/suite out/zoom
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: zoom-sheets
           path: out/zoom
